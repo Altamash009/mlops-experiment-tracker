@@ -39,7 +39,7 @@ class ExperimentTracker:
 
     def __init__(
         self,
-        base_url="http://127.0.0.1:5000"
+        base_url="https://mlops-tracker-api.onrender.com"
     ):
         self.base_url = base_url.rstrip("/")
 

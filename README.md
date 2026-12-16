@@ -1,299 +1,370 @@
-# 🚀 MLOps Experiment Tracker
+# MLOps Experiment Tracker
 
-A production-inspired MLOps Experiment Tracking Platform built with **Flask, SQLAlchemy, PostgreSQL (Neon), Cloudinary, and React with 3D Visualizations**.
+A full-stack MLOps platform for tracking machine learning experiments, comparing model performance, managing model versions, and monitoring experiments through an interactive dashboard.
 
-This platform enables Machine Learning engineers and Data Scientists to track experiments, log parameters and metrics, manage artifacts in the cloud, register models, compare runs, and monitor model performance through an interactive, modern dashboard with 3D graphics and theme support.
+The platform provides a centralized workspace where data scientists and ML engineers can record experiment parameters, metrics, and artifacts directly from their Python training scripts using a dedicated Python SDK.
 
----
+\<p align="center">
 
-## ✨ Features
+**Live Platform:** [https://mlops-tracker-frontend.onrender.com](https://mlops-tracker-frontend.onrender.com)
 
-### ✅ User Authentication & Security
-- Secure user registration and login using JWT authentication
-- Password hashing with Bcrypt
-- Protected frontend routes and session management
+**Python SDK:** [https://pypi.org/project/mlops-tracker-sdk/](https://pypi.org/project/mlops-tracker-sdk/)
 
-### ✅ Project Management
-- Organize runs and experiments across multiple projects
-- Dynamic project switcher and project-level summary stats
-
-### ✅ Experiment Tracking
-- Start, log, and end experiment runs
-- Track run status (`Running`, `Finished`, `Failed`)
-- Automatic timestamps and execution metadata
-- Detailed run history and breakdown
-
-### ✅ Parameter & Metric Logging
-- Log hyperparameter configurations
-- Continuous metric logging (e.g., loss, accuracy over epochs)
-- Visual metric charts and progress indicators
-- Comparative metric views across runs
-
-### ✅ Artifact Management & Cloud Storage
-- Cloud artifact storage integrated with Cloudinary
-- Upload model files, plots, datasets, and check logs
-- Download artifacts with version control and checksum support
-
-### ✅ Model Registry & Leaderboards
-- Register trained models with stage transitions (`Development`, `Staging`, `Production`)
-- Promote or rollback production model versions
-- Performance leaderboards based on evaluation metrics
-
-### ✅ Experiment Comparison & Analytics
-- Multi-run comparison side-by-side
-- Automatic selection and highlighting of best-performing runs
-- Analytics charts (Status distributions, accuracy comparisons, top models)
-
-### ✅ Modern 3D Interactive React Dashboard
-- Built with React 19, Tailwind CSS, Chart.js, and Three.js / React Three Fiber
-- Interactive 3D visual scenes and responsive UI components
-- Light / Dark theme support and custom animations
-
-### ✅ Python SDK
-- Lightweight SDK to integrate into Python ML workflows easily
-- Log parameters, metrics, and upload artifacts programmatically
+\</p>
 
 ---
 
-# 🏗️ Architecture
+## Live Demo
 
+| Component         | Link                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Web Application   | [https://mlops-tracker-frontend.onrender.com](https://mlops-tracker-frontend.onrender.com)                         |
+| Backend API       | [https://mlops-tracker-api.onrender.com](https://mlops-tracker-api.onrender.com)                                   |
+| API Health Check  | [https://mlops-tracker-api.onrender.com/health](https://mlops-tracker-api.onrender.com/health)                     |
+| Python SDK (PyPI) | [https://pypi.org/project/mlops-tracker-sdk/](https://pypi.org/project/mlops-tracker-sdk/)                         |
+| GitHub Repository | [https://github.com/Altamash009/mlops-experiment-tracker](https://github.com/Altamash009/mlops-experiment-tracker) |
+
+---
+
+## Overview
+
+Machine learning development involves experimenting with different algorithms, hyperparameters, datasets, and model configurations.
+
+Without proper experiment tracking, comparing results, reproducing experiments, and identifying the best-performing model can become difficult.
+
+MLOps Experiment Tracker addresses this problem by providing:
+
+- Centralized experiment tracking.
+- Hyperparameter and metric logging.
+- Artifact management.
+- Experiment comparison.
+- Model registration and version management.
+- Production model promotion.
+- Interactive analytics dashboard.
+- Python SDK for integrating tracking into existing ML workflows.
+
+The platform is designed to make experiment management easier without requiring developers to build their own tracking infrastructure.
+
+---
+
+## Key Features
+
+### 1. Experiment Tracking
+
+- Create and manage machine learning projects.
+- Start and finish experiment runs.
+- Record experiment parameters.
+- Log evaluation metrics.
+- Maintain experiment history and status.
+
+### 2. Model Performance Comparison
+
+- Compare multiple experiment runs.
+- Analyze performance metrics side by side.
+- Identify the best-performing experiment.
+- Rank runs using selected evaluation metrics.
+
+### 3. Artifact Management
+
+- Upload and store experiment artifacts.
+- Retrieve previously uploaded artifacts.
+- Maintain artifact metadata and checksums.
+- Support centralized artifact storage.
+
+### 4. Model Registry
+
+- Register trained models.
+- Maintain model versions and lifecycle history.
+- Promote models between development and production stages.
+- Maintain production model selection.
+- View registered models and leaderboard rankings.
+
+### 5. Interactive Dashboard
+
+- View experiment statistics.
+- Monitor recent experiment runs.
+- Visualize model accuracy.
+- Analyze experiment status distribution.
+- Explore top-performing models.
+
+### 6. Python SDK
+
+The platform provides a Python SDK that allows developers to integrate experiment tracking directly into their existing machine learning workflows.
+
+- Authenticate using an existing platform account.
+- Connect to projects.
+- Start and manage runs.
+- Log parameters and metrics.
+- Integrate tracking into Python training scripts.
+
+---
+
+## Architecture
+
+The platform follows a client-server architecture.
+
+```text
+             Machine Learning Project
+                       |
+                       |
+                 Python SDK
+                       |
+                       v
+              Flask REST API
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      Experiment    Model        Artifact
+      Tracking      Registry     Management
+          |            |            |
+          +------------+------------+
+                       |
+                       v
+                Neon PostgreSQL
+                       |
+                       v
+               Interactive Dashboard
+                       |
+                       v
+                 React Frontend
 ```
-                 React Dashboard (3D & Tailwind)
-                        │
-                 Axios REST API (JWT Auth)
-                        │
-                  Flask Backend
-                        │
-        ┌───────────────┼───────────────┐
-        │               │               │
-     Routes         Services        Python SDK
-        │               │
-        └───────────────┼───────────────┘
-                        │
-                 SQLAlchemy ORM
-                 ┌──────┴──────┐
-                 │             │
-          Neon PostgreSQL  Cloudinary
+
+### Architecture Components
+
+| Component       | Responsibility                         |
+| --------------- | -------------------------------------- |
+| React Frontend  | User interface and analytics dashboard |
+| Flask Backend   | REST API and business logic            |
+| Python SDK      | Integration with ML training workflows |
+| Neon PostgreSQL | Persistent application database        |
+| Cloudinary      | Artifact storage                       |
+| Render          | Application deployment and hosting     |
+
+---
+
+## Technology Stack
+
+| Category             | Technologies       |
+| -------------------- | ------------------ |
+| Programming Language | Python, JavaScript |
+| Backend              | Flask, SQLAlchemy  |
+| Frontend             | React.js           |
+| Styling              | Tailwind CSS       |
+| Data Visualization   | Chart.js           |
+| Database             | PostgreSQL (Neon)  |
+| Authentication       | JWT                |
+| SDK                  | Python, Requests   |
+| Artifact Storage     | Cloudinary         |
+| Deployment           | Render             |
+| Package Distribution | PyPI               |
+| Version Control      | Git, GitHub        |
+
+---
+
+## Getting Started
+
+### 1. Access the Web Application
+
+Visit:
+
+[https://mlops-tracker-frontend.onrender.com](https://mlops-tracker-frontend.onrender.com)
+
+Create an account or log in to access the experiment tracking dashboard.
+
+### 2. Install the Python SDK
+
+Install the SDK using pip:
+
+```bash
+pip install mlops-tracker-sdk
 ```
 
----
+PyPI package:
 
-# 📂 Project Structure
+[https://pypi.org/project/mlops-tracker-sdk/](https://pypi.org/project/mlops-tracker-sdk/)
 
-```
-mlops-tracker/
+### 3. Connect Your Python Project
 
-├── backend/
-│   ├── app.py
-│   ├── config.py
-│   ├── create_tables.py
-│   ├── models/           # User, Project, Run, Metric, Parameter, Artifact, ModelRegistry
-│   ├── routes/           # Auth, Projects, Runs, Parameters, Metrics, Artifacts, Registry, Dashboard
-│   ├── services/         # Cloudinary & Business Logic
-│   ├── sdk/              # Python SDK Tracker
-│   ├── requirements.txt
-│   └── .env
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/   # 3D Scenes, Charts, Modals, Navigation
-│   │   ├── context/      # AuthContext, ThemeContext
-│   │   ├── pages/        # Login, Projects, Dashboard, Runs, Artifacts, Registry, Compare
-│   │   ├── services/     # Axios API Client
-│   │   └── App.js
-│   ├── package.json
-│   └── tailwind.config.js
-│
-├── README.md
-└── LICENSE
-```
-
----
-
-# 🛠️ Tech Stack
-
-## Backend
-- **Framework:** Python, Flask
-- **Database ORM:** SQLAlchemy
-- **Database:** PostgreSQL (Hosted on Neon)
-- **Cloud Storage:** Cloudinary
-- **Authentication:** PyJWT, Bcrypt
-
-## Frontend
-- **Library:** React 19, React Router DOM
-- **Styling:** Tailwind CSS, React Icons
-- **3D Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei`
-- **Charts:** Chart.js, `react-chartjs-2`
-- **HTTP Client:** Axios
-
-## Python SDK
-- Published / Installable Python SDK for experiment tracking from Jupyter notebooks or training scripts.
-
----
-
-# 📊 Database Schema
-
-The database contains the following tables:
-- **Users**: User authentication and account profiles
-- **Projects**: Project containers for experiment organization
-- **Runs**: Individual experiment run executions
-- **Parameters**: Hyperparameter key-value logs per run
-- **Metrics**: Metric key-value logs over time/epochs per run
-- **Artifacts**: File assets and model weights (Cloudinary metadata & URLs)
-- **Model Registry**: Registered model versions and stage deployments
-
----
-
-# 🔌 REST API Endpoints
-
-### Auth
-- `POST /auth/register` - User Registration
-- `POST /auth/login` - User Login
-
-### Projects
-- `GET /projects` - List all projects
-- `POST /projects/create` - Create a project
-- `PUT /projects/<id>` - Update project
-- `DELETE /projects/<id>` - Delete project
-
-### Dashboard & Analytics
-- `GET /dashboard/summary` - Project summary statistics
-- `GET /dashboard/recent-runs` - Recent experiment runs
-- `GET /dashboard/analytics` - Aggregated charts data
-
-### Runs
-- `POST /runs/start` - Start run
-- `POST /runs/end` - End run
-- `GET /runs/project/<project_id>` - Get runs by project
-- `GET /runs/<run_id>` - Get run details
-- `POST /runs/compare` - Compare multiple runs
-- `GET /runs/project/<project_id>/best` - Fetch best run by metric
-
-### Parameters & Metrics
-- `POST /parameters/log` & `GET /parameters/run/<run_id>`
-- `POST /metrics/log` & `GET /metrics/run/<run_id>`
-
-### Artifacts
-- `POST /artifacts/upload` - Upload artifact to Cloudinary
-- `GET /artifacts/run/<run_id>` - List artifacts for a run
-- `GET /artifacts/download/<artifact_id>` - Get artifact download link
-- `DELETE /artifacts/<artifact_id>` - Delete artifact
-
-### Model Registry
-- `POST /registry/register` - Register a model
-- `POST /registry/<id>/promote` - Promote model stage
-- `POST /registry/<id>/rollback` - Rollback model stage
-- `GET /registry/project/<project_id>` - List registered models
-- `GET /registry/project/<project_id>/leaderboard/<model_name>` - Model leaderboard
-
----
-
-# 🐍 Python SDK Example
+Import the SDK into your Python project:
 
 ```python
-from sdk.tracker import ExperimentTracker
+from mlops_tracker import ExperimentTracker
 
-tracker = ExperimentTracker(api_url="http://127.0.0.1:5000", project_id=1)
+tracker = ExperimentTracker()
+```
 
-tracker.start_run("ResNet50 Training")
+The SDK automatically connects to the hosted backend:
 
-tracker.log_param("learning_rate", 0.001)
-tracker.log_param("epochs", 20)
-tracker.log_param("batch_size", 32)
+```text
+https://mlops-tracker-api.onrender.com
+```
 
-tracker.log_metric("accuracy", 0.96)
-tracker.log_metric("loss", 0.11)
+### 4. Authenticate
 
-tracker.log_artifact("models/best_model.pth")
+Use the same credentials that you use to access the web application.
+
+```python
+import os
+from mlops_tracker import ExperimentTracker
+
+tracker = ExperimentTracker()
+
+tracker.login(
+    email=os.getenv("MLOPS_EMAIL"),
+    password=os.getenv("MLOPS_PASSWORD")
+)
+```
+
+Set your credentials as environment variables rather than hardcoding passwords in your source code.
+
+### 5. Track an Experiment
+
+After authentication, connect to your project and track your machine learning experiment.
+
+```python
+tracker.set_project("Your Project Name")
+
+tracker.start_run()
+
+tracker.log_param("model", "RandomForest")
+tracker.log_param("n_estimators", 100)
+tracker.log_param("max_depth", 10)
+
+tracker.log_metric("accuracy", 0.95)
+tracker.log_metric("precision", 0.93)
+tracker.log_metric("recall", 0.94)
 
 tracker.end_run()
 ```
 
----
+Your experiment information can then be viewed through the web dashboard.
 
-# 🚀 Getting Started (Local Development)
-
-## Prerequisites
-- **Python 3.10+**
-- **Node.js 18+ & npm**
-- **PostgreSQL Database** (or Neon Postgres URI)
+**Note:** Create your project in the web application before connecting to it through the SDK.
 
 ---
 
-## 1. Backend Setup
+## Example Use Case
 
-```bash
-# Navigate to backend directory
-cd backend
+Suppose a data scientist is developing a classification model and wants to evaluate multiple algorithms.
 
-# Create virtual environment
-python -m venv venv
+Instead of manually recording results in spreadsheets, the developer can use the SDK to log each experiment.
 
-# Activate virtual environment
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
+| Experiment | Model               | Accuracy |
+| ---------- | ------------------- | -------: |
+| Run 1      | Logistic Regression |      89% |
+| Run 2      | Random Forest       |      94% |
+| Run 3      | Decision Tree       |      91% |
 
-# Install dependencies
-pip install -r requirements.txt
+The tracker centralizes these results, allowing the developer to compare runs, identify the best-performing experiment, and manage model versions through the registry.
 
-# Create .env file with your credentials
-# (DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, SECRET_KEY, CLOUDINARY_*)
+---
 
-# Initialize database tables
-python create_tables.py
+## Repository Structure
 
-# Run the Flask development server
-python app.py
+```text
+mlops-experiment-tracker/
+│
+├── backend/
+│   ├── app.py
+│   ├── routes/
+│   ├── models/
+│   ├── services/
+│   ├── sdk/
+│   │   ├── src/
+│   │   │   └── mlops_tracker/
+│   │   ├── pyproject.toml
+│   │   └── README.md
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   └── package.json
+│
+└── README.md
 ```
 
-Backend will run on `http://127.0.0.1:5000`.
+---
+
+## Deployment
+
+The application is deployed using Render.
+
+| Service          | Deployment Type    |
+| ---------------- | ------------------ |
+| Backend API      | Render Web Service |
+| Frontend         | Render Static Site |
+| Database         | Neon PostgreSQL    |
+| Artifact Storage | Cloudinary         |
+
+The Python SDK is independently distributed through PyPI.
 
 ---
 
-## 2. Frontend Setup
+## Python SDK Release
+
+Current published version:
+
+**v0.1.1**
+
+Install or upgrade:
 
 ```bash
-# Navigate to frontend directory
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start the React development server
-npm start
+pip install --upgrade mlops-tracker-sdk
 ```
 
-Frontend will run on `http://localhost:3000`.
+View releases:
+
+[https://pypi.org/project/mlops-tracker-sdk/#history](https://pypi.org/project/mlops-tracker-sdk/#history)
 
 ---
 
-# 📌 Project Status
+## Future Enhancements
 
-| Module | Status |
-|---------|--------|
-| Backend APIs | ✅ Complete |
-| Database & ORM (PostgreSQL) | ✅ Complete |
-| User Authentication (JWT) | ✅ Complete |
-| Project Management | ✅ Complete |
-| Experiment Tracking | ✅ Complete |
-| Parameter & Metric Logging | ✅ Complete |
-| Cloud Artifact Storage (Cloudinary) | ✅ Complete |
-| Model Registry & Leaderboards | ✅ Complete |
-| Python SDK | ✅ Complete |
-| Modern 3D React Dashboard | ✅ Complete |
+Potential areas of further development include:
+
+- Advanced experiment analytics.
+- Hyperparameter optimization integrations.
+- Additional model evaluation visualizations.
+- Expanded artifact and model management.
+- Cloud storage provider integrations.
+- Automated experiment workflows.
 
 ---
 
-# 📄 License
+## Contributing
 
-This project is licensed under the MIT License.
+Contributions, suggestions, and feedback are welcome.
+
+1. Fork this repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Submit a pull request.
 
 ---
 
-# 👨‍💻 Author
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+---
+
+## Author
 
 **Mohd Altamash**
-- GitHub: [https://github.com/Altamash009](https://github.com/Altamash009)
+
+B.Tech Computer Science and Engineering (Data Science & Artificial Intelligence)
+
+GitHub: [https://github.com/Altamash009](https://github.com/Altamash009)
+
+---
+
+\<p align="center">
+
+**Built to simplify machine learning experiment management.**
+
+\</p>
